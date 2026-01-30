@@ -59,10 +59,12 @@
 
         // SEARCH
         $("#search033").on("keyup", function () {
-            let keyword = $(this).val();
+            let keyword = $(this).val().toLowerCase();
 
-            $.get("forms/get033.php", { search: keyword }, function (data) {
-                $("#table033").html(data);
+            $("#table033 tr").filter(function () {
+                $(this).toggle(
+                    $(this).text().toLowerCase().indexOf(keyword) > -1
+                );
             });
         });
 
@@ -114,7 +116,7 @@
                 }, 1500);
 
                 let lastRow = $("#table033 tr:last");
- 
+
                 lastRow
                     .addClass("row033 highlight033")
                     .attr({
